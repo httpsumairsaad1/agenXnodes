@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 
 const Signup = () => {
-  const [creds, setCreds] = useState({ username: '', password: '' });
+  const [creds, setCreds] = useState({ username: '', email: '', password: '' });
   const [toast, setToast] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
@@ -15,12 +15,12 @@ const Signup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!creds.username || !creds.password) {
+    if (!creds.username || !creds.password || !creds.email) {
       setToast({ msg: "Please fill in all fields", type: "error" });
       return;
     }
-    if (creds.password.length < 4) {
-      setToast({ msg: "Password must be at least 4 characters", type: "error" });
+    if (creds.password.length < 6) {
+      setToast({ msg: "Password must be at least 6 characters", type: "error" });
       return;
     }
 
@@ -77,6 +77,16 @@ const Signup = () => {
                 placeholder="Choose a username"
                 value={creds.username}
                 onChange={(e) => setCreds({ ...creds, username: e.target.value })}
+                className="mt-2 w-full rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-600">Email</label>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={creds.email}
+                onChange={(e) => setCreds({ ...creds, email: e.target.value })}
                 className="mt-2 w-full rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
               />
             </div>
