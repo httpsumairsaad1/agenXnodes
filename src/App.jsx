@@ -10,7 +10,7 @@ import ResetPassword from '../pages/ResetPassword';
 
 const PrivateRoute = ({ children }) => {
   const token = localStorage.getItem('token');
-  return token ? children : <Navigate to="/" replace />;
+  return token ? children : <Navigate to="/login" replace />;
 };
 
 const PublicRoute = ({ children }) => {
@@ -24,11 +24,7 @@ const App = () => {
       <Routes>
         <Route
           path="/"
-          element={
-            <PublicRoute>
-              <Login />
-            </PublicRoute>
-          }
+          element={<Landing />}
         />
         <Route
           path="/login"
